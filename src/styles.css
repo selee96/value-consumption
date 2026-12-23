@@ -1,0 +1,117 @@
+@import 'tailwindcss' source('../');
+
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+body {
+  @apply m-0;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root {
+  --font-body:
+    'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic',
+    sans-serif;
+  --font-heading: 'Hahmlet Variable', 'Nanum Myeongjo', serif;
+  --content-width: 72rem;
+  --reading-width: 42rem;
+  --background: #eff2f1;
+  --foreground: #18233a;
+  --card: #fbfcfb;
+  --card-foreground: #18233a;
+  --popover: #fbfcfb;
+  --popover-foreground: #18233a;
+  --primary: #18233a;
+  --primary-foreground: #f4f7f6;
+  --secondary: #e3e8e7;
+  --secondary-foreground: #18233a;
+  --muted: #e6ebea;
+  --muted-foreground: #566070;
+  --accent: #e3e8e7;
+  --accent-foreground: #18233a;
+  --destructive: #a63a2b;
+  --destructive-foreground: #fbfcfb;
+  --border: #d5dcdb;
+  --input: #bcc6c6;
+  --ring: #2b63ab;
+  /* Value vocabulary. gain = value above price, loss = below, spent = price. */
+  --gain: #2b63ab;
+  --loss: #c8693a;
+  --spent: #87919a;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --container-content: var(--content-width);
+  --container-reading: var(--reading-width);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+  --color-spent: var(--spent);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Korean text wraps between words, not inside them. */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  input[type='range'] {
+    accent-color: var(--primary);
+  }
+}
+
+/* The value disc settles into its real size on first paint. */
+@keyframes lens-settle {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+.lens-settle {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: lens-settle 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-settle {
+    animation: none;
+  }
+}
